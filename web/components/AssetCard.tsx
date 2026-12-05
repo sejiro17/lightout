@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Flash } from "@/components/Motion";
-import { weekendLine, type WeekendLine } from "@/lib/content";
+import { SELLER, weekendLine } from "@/lib/content";
 import type { LiveAsset } from "@/lib/live";
 import { formatClose, type Status } from "@/lib/market";
 
@@ -37,22 +37,14 @@ function closeNote(asset: LiveAsset, commonClose: number): string | null {
   return null;
 }
 
-function Line({ line, compact = false }: { line: WeekendLine; compact?: boolean }) {
-  return (
-    <>
-      <p className={`${compact ? "text-[12.5px]" : "text-[13px]"} leading-snug ${line.kind === "small" ? "text-muted" : "text-fg/90"}`}>
-        {line.text}
-      </p>
-      {line.detail ? <p className="tabular mt-1.5 font-mono text-[10.5px] leading-relaxed text-muted">{line.detail}</p> : null}
-    </>
-  );
-}
+/** Weekend only: a short tag on stocks that fell by the threshold (1%) or more, by the same rule as the weekend line. */
+const DROPPED = `Dropped ${+(SELLER.threshold * 100).toFixed(2)}%+`;
+const dropped = (asset: LiveAsset, status: Status) => status === "weekend" && weekendLine(asset, asset.change)?.kind === "drop";
 
 type Props = { asset: LiveAsset; status: Status; commonClose: number };
 
 /** Desktop and tablet: a card. */
 export function AssetCard({ asset, status, commonClose }: Props) {
-  const line = status === "weekend" ? weekendLine(asset, asset.change) : null;
   const note = closeNote(asset, commonClose);
   return (
     <Link
@@ -72,15 +64,14 @@ export function AssetCard({ asset, status, commonClose }: Props) {
       <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-[11px] text-muted">
         <span className={`tabular text-sm ${toneOf(asset.change)}`}>{asset.change === null ? "—" : changeText(asset.change)}</span>
         {note ? <span>{note}</span> : null}
+        {dropped(asset, status) ? <span className="text-coral">{DROPPED}</span> : null}
       </div>
-      {line ? <div className="mt-5 border-t border-line pt-4"><Line line={line} /></div> : null}
     </Link>
   );
 }
 
 /** Phones: one compact row per asset, divided by hairlines. */
 export function AssetRow({ asset, status, commonClose }: Props) {
-  const line = status === "weekend" ? weekendLine(asset, asset.change) : null;
   const note = closeNote(asset, commonClose);
   return (
     <li className="border-b border-line">
@@ -99,7 +90,7 @@ export function AssetRow({ asset, status, commonClose }: Props) {
           </div>
         </div>
         {note ? <p className="mt-1 text-right font-mono text-[10.5px] text-muted">{note}</p> : null}
-        {line ? <div className="mt-2.5"><Line line={line} compact /></div> : null}
+        {dropped(asset, status) ? <p className="mt-1 text-right font-mono text-[10.5px] text-coral">{DROPPED}</p> : null}
       </Link>
     </li>
   );
