@@ -36,6 +36,15 @@ The analysis needs Python 3.12 (`requirements.txt`). `scripts/data_check_nov2026
 
 These are CoinGecko token prices, combined across chains, not stock-market prices. They cover one period, July 2025 to November 2026, in which markets mostly rose; they rest on small samples, were measured from Sunday 20:00 UTC only, and leave out fees, spreads and the price impact of the trade itself. None of this is investment advice.
 
+## What's next
+
+Lightout answers one question people with tokenized stocks face every weekend: sell now, or wait for Monday? After the hackathon I want to:
+
+- **Update it every weekend.** The research stops at the 28 Nov weekend. Next, the panel reruns each Monday, so the Sunday cost becomes a running figure with a growing sample, and it shows whether the gap shrinks as these tokens get more liquid.
+- **Add stocks as they list.** New tokenized stocks join once they have enough weekends of data to test, using the same pre-registered rules.
+- **Show it at the sell button.** Wallets and exchanges that list tokenized stocks could show the past Sunday cost next to their sell button. The Sunday check already shows it next to Jupiter's live sell impact.
+- **Open the weekend data.** The weekend panel is already in `results/`. Next, a weekly-updated file other builders can use for their own tests.
+
 ## Compared with the Builder Kit
 
 The Long Tail Builder Kit's [Tokenized stocks on Solana](https://faint-thicket-5vqq.here.now/recipes/rwa-analytics/) recipe shows hourly price moves by NYSE session. Lightout tests one question about that gap with a plan committed first: did weekend moves still hold 30 minutes after Monday's open, and what did that mean for Sunday sellers?
