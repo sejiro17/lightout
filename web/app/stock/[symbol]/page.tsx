@@ -230,7 +230,7 @@ function WeekendVolume({ asset }: { asset: Asset }) {
         {own !== undefined ? <> &middot; {asset.symbol}: {pct(own)}</> : <> &middot; {asset.symbol} was not among them</>}
       </p>
       <p className="mt-3 text-[13px] leading-relaxed text-muted">
-        This is trading volume, not cost. Whether trading costs more on weekends has not been settled yet.
+        This is trading volume, not cost. Live quotes in 3 weekday and 3 weekend runs (2 to 6 Dec 2026) showed no clear weekend increase in trading cost.
       </p>
     </div>
     <Attribution>

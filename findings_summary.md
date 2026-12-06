@@ -93,6 +93,7 @@ After a weekend rally of 1% or more in the five most volatile stocks (MSTRx, CRC
 - **The liquidity warning shows both the buy and the sell cost** for a trade, labelled **"estimated by Jupiter"**.
   - It uses Jupiter's free public quote API, which worked in the feasibility check.
   - **Status:** weekend pool volume is clearly lower than weekday volume for all 5 xStocks tokens checked (median weekend volume 23% to 36% of weekday; `liquidity_check.md`). Volume is not trading cost, so the quote check on a weekday and on Sunday 6 Dec 2026 will measure the cost directly.
+  - **Quote check result (added 6 Dec 2026):** 6 runs of `scripts/quote_check.py` (weekdays Wed 2, Thu 3 and Fri 4 Dec in US trading hours; weekend Sat 5 Dec and twice on Sun 6 Dec) against the rule set on 2 Dec (median weekend round trip at least 0.2 points above the weekday median for at least 6 of the 10 tokens): 0 of 10 passed, the largest difference being AAPL at +0.17 points, so the app does not say weekend trading costs more.
 
 - **Market-status indicator** (decided 2 Dec 2026). The app shows which state the market is in, each with its historical context line. The market-open and weeknight lines below are drafts that keep to the app rules (facts with ranges and sample sizes, and no "will", "overpriced" or "underpriced"):
 

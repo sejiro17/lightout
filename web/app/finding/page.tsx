@@ -177,8 +177,8 @@ export default function FindingPage() {
           caption={
             <>
               The biggest Solana pool for each of the 5 xStocks tokens checked, using each pool&rsquo;s full history to{" "}
-              {vol.window_end}; hours without trades count as zero. This is trading volume, not cost: whether trading costs more
-              on weekends has not been settled yet.
+              {vol.window_end}; hours without trades count as zero. This is trading volume, not cost: live quotes in 3 weekday
+              and 3 weekend runs (2 to 6 Dec 2026) showed no clear weekend increase in trading cost.
             </>
           }
         >
