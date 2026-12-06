@@ -2,7 +2,7 @@
 
 Lightout shows what happens to tokenized US stocks on Solana while Wall Street is closed. I built it to answer one question: when a stock token drops over the weekend, does selling on Sunday cost you?
 
-**The finding.** Across 14 tokenized stocks (Jul 2025 to Nov 2026), after a weekend drop of 1% or more, Sunday sellers got on average about 1.2% less than the price 30 minutes after Monday's open: **1.15%** of the Friday close (95% interval 0.49% to 1.76%), from 92 stock-weekends from 29 weekends.
+**The finding.** Across 14 tokenized stocks (Jul 2025 to Nov 2026), after a weekend drop of 1% or more, Sunday sellers got on average about 1.2% less than the price 30 minutes after Monday's open: **1.15%** of the Friday close (95% interval 0.49% to 1.76%), from 92 stock-weekends across 29 weekends.
 
 Built for the Long Tail hackathon (CoinGecko API x Superteam).
 
@@ -34,7 +34,7 @@ The analysis needs Python 3.12 (`requirements.txt`). `scripts/data_check_nov2026
 
 ## Limits
 
-These are CoinGecko token prices, combined across chains, not stock-market prices. They cover one period, July 2025 to November 2026, in which markets mostly rose; they rest on small samples, were measured from Sunday 20:00 UTC only, and leave out fees, spreads and the price impact of the trade itself. None of this is investment advice.
+These are CoinGecko token prices, combined across chains, not stock-market prices. They cover one period, July 2025 to November 2026, in which markets mostly rose; they rest on small samples, were measured from Sunday 20:00 UTC only, and leave out fees, spreads and the price impact of the trade itself. A separate live quote check (3 weekday and 3 weekend runs, 2 to 6 Dec 2026) found no clear weekend increase in trading cost. None of this is investment advice.
 
 ## What's next
 
