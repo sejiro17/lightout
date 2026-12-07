@@ -6,9 +6,22 @@ Lightout shows what happens to tokenized US stocks on Solana while Wall Street i
 
 Built for the Long Tail hackathon (CoinGecko API x Superteam).
 
-<img src="docs/screenshots/finding-scatter-desktop.png" alt="Weekend move against Monday, one dot per stock-weekend, with the pre-registered fitted line" width="800">
+Built during the hackathon: everything here was built from 1 Dec 2026.
 
 Live site: https://lightoutapp.vercel.app
+
+Demo video: coming 14 Dec.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/home-390.png" alt="Lightout homepage on a phone" width="260">
+  <img src="docs/screenshots/nvdax-390.png" alt="NVDAx stock page on a phone" width="260">
+</p>
+
+<img src="docs/screenshots/sunday-check.png" alt="Sunday check: the past Sunday cost next to Jupiter's live sell impact" width="350">
+
+<img src="docs/screenshots/finding-scatter-desktop.png" alt="Weekend move against Monday, one dot per stock-weekend, with the pre-registered fitted line" width="800">
 
 ## How I measured it
 
@@ -49,8 +62,30 @@ Lightout answers one question people with tokenized stocks face every weekend: s
 
 The Long Tail Builder Kit's [Tokenized stocks on Solana](https://faint-thicket-5vqq.here.now/recipes/rwa-analytics/) recipe shows hourly price moves by NYSE session. Lightout tests one question about that gap with a plan committed first: did weekend moves still hold 30 minutes after Monday's open, and what did that mean for Sunday sellers?
 
-## Data
+## How Coingecko API is used
 
-Prices from [CoinGecko](https://www.coingecko.com) and on-chain Solana pool data from [GeckoTerminal](https://www.geckoterminal.com), both through the CoinGecko API. Trading quotes from Jupiter's public API.
+Prices come from [CoinGecko](https://www.coingecko.com) and on-chain Solana pool data from [GeckoTerminal](https://www.geckoterminal.com), both through the CoinGecko API (GeckoTerminal data through the `/onchain/...` endpoints).
 
-Which CoinGecko and GeckoTerminal endpoints it uses, with call budgets: [docs/coingecko-usage.md](docs/coingecko-usage.md)
+**Research** (`scripts/`, `tests/`)
+
+- `/coins/{id}/market_chart/range`: the hourly token prices behind every result.
+- `/coins/markets` and `/coins/list` (with platforms): choosing the tokens and finding their Solana mint addresses.
+- `/onchain/networks/solana/tokens/{address}/pools`: each token's biggest Solana pool.
+- `/onchain/networks/solana/pools/{pool}/ohlcv/hour`: hourly pool candles for the weekend volume check.
+- Setup and side checks use a few more endpoints; all are listed in docs/coingecko-usage.md.
+
+**Live site** (`web/lib/coingecko.ts`)
+
+- `/simple/price`: the current price of all 16 tokens, in one call.
+- `/coins/{id}/market_chart/range`: each token's price at the last official close, and the hourly prices for "Last weekend: how it played out" on the Finding page.
+- `/onchain/networks/solana/tokens/{mint}/pools`: the top Solana pools on each stock page.
+
+What each endpoint powers, how long answers are reused and the call budgets: [docs/coingecko-usage.md](docs/coingecko-usage.md)
+
+## How Solana is used
+
+- The stocks are xStocks tokens on Solana; each stock page shows the token's mint address with links to Solana Explorer and to sell it on Jupiter.
+- Stock pages list the token's top Solana pools (liquidity and 24h volume) from CoinGecko's on-chain endpoints.
+- Jupiter quotes (`/price/v3` and `/swap/v1/quote`) give the live price impact for $100 and $1,000, and the Sunday check shows it next to the past Sunday cost.
+
+Trading quotes from Jupiter's public API.

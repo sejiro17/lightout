@@ -153,6 +153,11 @@ export default function MethodPage() {
             <li>Fees, spreads and the price impact of the trade itself are not included.</li>
             <li>The research shows that weekend moves fade more than weeknight moves; it does not test why.</li>
           </ul>
+          <p>
+            <strong>Likely reasons:</strong> on weekends, xStocks tokens cannot be minted or redeemed, and market makers cannot
+            hedge in the underlying shares until US markets reopen, so nothing ties the token tightly to the real share price
+            and weekend moves can overshoot. We did not test the cause.
+          </p>
         </Block>
       </div>
 
